@@ -1,0 +1,113 @@
+.contact {
+  padding-block: var(--section);
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.contact__head {
+  grid-column: 1 / span 5;
+}
+.contact__lead {
+  margin-top: 1.8rem;
+  max-width: 24em;
+}
+.contact__btn {
+  margin-top: 2.4rem;
+}
+
+.contact__list {
+  grid-column: 7 / -1;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+}
+
+.contact__item {
+  padding-block: 1.8rem 2.2rem;
+  border-top: 1px solid var(--line);
+}
+.contact__item dt {
+  font-size: var(--fs-small);
+  color: var(--taupe);
+  margin-bottom: 0.7rem;
+}
+.contact__item dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+.contact__item address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.contact__item address .text-link {
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+.contact__link:hover {
+  background-size: 100% 1px;
+}
+.contact__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--taupe);
+}
+
+.contact__hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contact__hours li {
+  display: flex;
+  flex-direction: column;
+}
+.contact__hours li + li {
+  margin-top: 0.6rem;
+}
+.contact__hours li span:last-child {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.contact .placeholder {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .contact__inner {
+    display: block;
+  }
+  .contact__list {
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__list {
+    grid-template-columns: 1fr;
+  }
+  .contact__btn {
+    width: 100%;
+  }
+}

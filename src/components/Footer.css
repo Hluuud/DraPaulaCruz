@@ -1,0 +1,209 @@
+/* Rodapé de tela cheia: um último respiro em grafite antes de fechar a página. */
+.footer {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+  background: var(--graphite);
+  color: var(--beige);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.footer a:hover {
+  color: var(--white);
+}
+.footer :focus-visible {
+  outline-color: var(--beige);
+}
+
+/* Arco do hero, em traço fino: repete o motivo da identidade. */
+.footer__arch {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: min(46vw, 640px);
+  height: 78%;
+  border: 1px solid rgba(216, 201, 184, 0.16);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  transform: translateX(-50%) scaleY(0.001);
+  transform-origin: bottom center;
+  transition: transform 2.2s var(--ease);
+}
+.footer__arch::after {
+  content: '';
+  position: absolute;
+  inset: 5% 11% 0;
+  border: 1px solid rgba(216, 201, 184, 0.09);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+.footer.is-visible .footer__arch {
+  transform: translateX(-50%);
+}
+
+.footer__inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vw, 6rem));
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 3rem var(--gutter);
+  align-items: start;
+}
+
+.footer__tagline {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 1rem + 3.4vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--off-white);
+}
+.footer .line-mask {
+  white-space: nowrap;
+}
+.footer .line-mask > span {
+  transition-delay: var(--delay, 0s);
+}
+.footer.is-visible .line-mask > span {
+  transform: none;
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--gutter);
+  padding-top: 0.6rem;
+}
+
+.footer__col-title {
+  margin: 0 0 1.2rem;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--taupe);
+}
+.footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.footer__col a,
+.footer__text {
+  color: var(--beige);
+  font-size: 1rem;
+}
+.footer__text {
+  color: var(--nude);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.footer__with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.footer__with-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--taupe);
+  transition: color 0.4s var(--ease);
+}
+.footer__with-icon:hover svg {
+  color: var(--white);
+}
+
+/* Assinatura ocupando toda a largura útil */
+.footer__brand {
+  container-type: inline-size;
+}
+.footer__mark {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.82;
+  user-select: none;
+}
+.footer__mark-name {
+  font-family: var(--serif);
+  font-size: 15.4cqw;
+  letter-spacing: 0.02em;
+  color: var(--beige);
+  white-space: nowrap;
+  transform: translateY(32%);
+  opacity: 0;
+  transition: transform 1.8s var(--ease) 0.2s, opacity 1.4s var(--ease) 0.2s;
+}
+.footer.is-visible .footer__mark-name {
+  transform: none;
+  opacity: 1;
+}
+.footer__mark-sub {
+  margin-top: clamp(1rem, 0.5rem + 1.5cqw, 2rem);
+  padding-left: 0.7em;
+  font-size: clamp(0.7rem, 0.55rem + 0.5cqw, 1.05rem);
+  letter-spacing: 0.7em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.footer__bottom {
+  margin-top: clamp(2rem, 1rem + 3cqw, 3.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(237, 232, 223, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  font-size: var(--fs-small);
+  color: var(--taupe);
+}
+
+@media (max-width: 860px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+  .footer__arch {
+    width: 78vw;
+    height: 64%;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__inner {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__arch {
+    transform: translateX(-50%);
+  }
+  .footer__mark-name {
+    transform: none;
+    opacity: 1;
+  }
+  .footer .line-mask > span {
+    transform: none;
+  }
+}

@@ -1,0 +1,75 @@
+.invite {
+  padding-inline: clamp(0.5rem, 0.2rem + 1.2vw, 1.5rem);
+}
+
+.invite__panel {
+  position: relative;
+  background: var(--beige);
+  border-radius: clamp(28px, 4vw, 56px);
+  overflow: hidden;
+  clip-path: inset(10% 6% 0 6% round 50vw 50vw clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px));
+  transition: clip-path 1.8s var(--ease);
+}
+.invite__panel.is-open {
+  clip-path: inset(0 0 0 0 round clamp(28px, 4vw, 56px));
+}
+.invite__panel::before {
+  content: '';
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  width: min(64vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 40%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 62%);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.invite__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  min-height: min(92vh, 860px);
+  padding-block: clamp(5rem, 3rem + 6vw, 9rem);
+}
+
+.invite__copy {
+  grid-column: 1 / span 6;
+  position: relative;
+  z-index: 2;
+}
+
+.invite__text {
+  margin-top: 2rem;
+  max-width: 26em;
+}
+
+.invite__btn {
+  margin-top: 2.6rem;
+}
+
+.invite__stage {
+  grid-column: 7 / -1;
+  position: relative;
+  height: min(70vh, 620px);
+}
+
+@media (max-width: 860px) {
+  .invite__inner {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 0;
+    padding-block: 2rem 4.5rem;
+  }
+  .invite__stage {
+    height: 46vw;
+    min-height: 280px;
+  }
+  .invite__btn {
+    width: 100%;
+  }
+}
