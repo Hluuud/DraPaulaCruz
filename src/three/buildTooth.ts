@@ -19,10 +19,10 @@ export function buildTooth(resolution: number): ToothBuffers {
   const iso = mc.isolation
 
   // Caixa que contém o dente (em coordenadas da grade): fora dela não vale calcular o SDF.
-  const bx = 0.62 / GRID_SCALE
-  const bz = 0.56 / GRID_SCALE
-  const by0 = (-1.16 - GRID_OFFSET_Y) / GRID_SCALE
-  const by1 = (0.92 - GRID_OFFSET_Y) / GRID_SCALE
+  const bx = 0.8 / GRID_SCALE
+  const bz = 0.68 / GRID_SCALE
+  const by0 = (-1.12 - GRID_OFFSET_Y) / GRID_SCALE
+  const by1 = (1.12 - GRID_OFFSET_Y) / GRID_SCALE
   const outside = iso - 0.08 * K
 
   for (let zi = 0; zi < size; zi++) {

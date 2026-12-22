@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Environment, Float, Lightformer } from '@react-three/drei'
 import { Color, MathUtils, MeshPhysicalMaterial, NeutralToneMapping, type BufferGeometry, type Group } from 'three'
+import { useArchGeometry } from './archGeometry'
 import { useToothGeometry } from './toothGeometry'
 
 export type SceneProps = {
@@ -17,20 +18,29 @@ export type SceneProps = {
 function useMaterials() {
   return useMemo(
     () => ({
-      // Porcelana polida: base quente e clara, verniz fino e brilho macio nas bordas.
+      // Porcelana polida: branco limpo, verniz alto e reflexos longos nas bordas.
       ceramic: new MeshPhysicalMaterial({
-        color: new Color('#f8f5ef'),
-        roughness: 0.3,
+        color: new Color('#fcfbf8'),
+        roughness: 0.17,
         metalness: 0,
-        clearcoat: 0.6,
-        clearcoatRoughness: 0.28,
-        sheen: 0.35,
+        clearcoat: 1,
+        clearcoatRoughness: 0.07,
+        sheen: 0.25,
         sheenRoughness: 0.4,
         sheenColor: new Color('#f3e8da'),
-        specularIntensity: 0.7,
-        specularColor: new Color('#fffaf3'),
+        specularIntensity: 1,
         ior: 1.5,
-        envMapIntensity: 1.15,
+        envMapIntensity: 1.2,
+      }),
+      // Arcada: as cores por vértice (dente / gengiva) vêm da geometria.
+      arch: new MeshPhysicalMaterial({
+        vertexColors: true,
+        roughness: 0.34,
+        clearcoat: 0.5,
+        clearcoatRoughness: 0.3,
+        sheen: 0.3,
+        sheenColor: new Color('#f3e8da'),
+        envMapIntensity: 1.05,
       }),
       satin: new MeshPhysicalMaterial({
         color: new Color('#d8c9b8'),
@@ -62,8 +72,9 @@ function useMaterials() {
 function Studio() {
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#e7dccd', 0.7]} />
-      <directionalLight position={[3, 5, 4]} intensity={1.15} color="#fffaf2" />
+      <hemisphereLight args={['#ffffff', '#efe6da', 1.05]} />
+      <directionalLight position={[3, 5, 4]} intensity={1.3} color="#fffaf2" />
+      <directionalLight position={[0, -1, 5]} intensity={0.45} color="#fff6ea" />
       <directionalLight position={[-4, 1.5, -2]} intensity={0.45} color="#efe3d3" />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={2.2} position={[0, 4, 2]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} color="#ffffff" />
@@ -165,31 +176,31 @@ export function HeroScene(props: SceneProps) {
       {geometry && (
         <ToothRig reduced={reduced} mobile={mobile}>
           <Float speed={speed * 1.1} rotationIntensity={0.18} floatIntensity={0.35} floatingRange={[-0.05, 0.05]}>
-            <Tooth geometry={geometry} material={m.ceramic} scale={1.08} />
+            <Tooth geometry={geometry} material={m.ceramic} scale={1.0} />
           </Float>
         </ToothRig>
       )}
 
       {/* Elementos orgânicos flutuantes, poucos e lentos. */}
       <Float speed={speed * 0.9} rotationIntensity={0.6} floatIntensity={0.8}>
-        <mesh position={[1.05, 1.0, -0.6]} rotation={[1.1, 0.3, 0.4]} material={m.satin}>
+        <mesh position={[0.85, 0.95, -0.6]} rotation={[1.1, 0.3, 0.4]} material={m.satin}>
           <torusGeometry args={[0.28, 0.06, 32, 96]} />
         </mesh>
       </Float>
       <Float speed={speed * 0.7} rotationIntensity={0.3} floatIntensity={0.9}>
-        <mesh position={[-1.05, -0.85, 0.2]} material={m.pearl}>
+        <mesh position={[-0.8, -0.8, 0.2]} material={m.pearl}>
           <sphereGeometry args={[0.13, 48, 48]} />
         </mesh>
       </Float>
       {!mobile && (
         <>
           <Float speed={speed * 0.6} rotationIntensity={0.5} floatIntensity={0.6}>
-            <mesh position={[1.0, -0.3, -1.4]} scale={[1, 0.62, 0.85]} rotation={[0.3, 0.5, 0.2]} material={m.taupe}>
+            <mesh position={[0.95, -0.2, -1.4]} scale={[1, 0.62, 0.85]} rotation={[0.3, 0.5, 0.2]} material={m.taupe}>
               <sphereGeometry args={[0.2, 48, 48]} />
             </mesh>
           </Float>
           <Float speed={speed * 0.8} rotationIntensity={0.2} floatIntensity={1}>
-            <mesh position={[1.1, -0.9, 0.5]} material={m.pearl}>
+            <mesh position={[0.88, -0.9, 0.5]} material={m.pearl}>
               <sphereGeometry args={[0.07, 32, 32]} />
             </mesh>
           </Float>
@@ -203,17 +214,24 @@ export function HeroScene(props: SceneProps) {
 
 /* ---------- Cena do convite: dente atravessando um anel ---------- */
 
-function Halo({ material, reduced }: { material: MeshPhysicalMaterial; reduced: boolean }) {
+/** Arcada em porcelana: gira devagar de um lado a outro e acompanha o cursor de leve. */
+function ArchRig({ geometry, material, reduced, mobile }: { geometry: BufferGeometry; material: MeshPhysicalMaterial; reduced: boolean; mobile: boolean }) {
   const ref = useRef<Group>(null)
-  useFrame((state) => {
-    if (!ref.current || reduced) return
-    ref.current.rotation.z = state.clock.elapsedTime * 0.08
+  const { invalidate } = useThree()
+  useFrame((state, dt) => {
+    const g = ref.current
+    if (!g) return
+    const t = state.clock.elapsedTime
+    const px = mobile || reduced ? 0 : state.pointer.x
+    const py = mobile || reduced ? 0 : state.pointer.y
+    const sway = reduced ? 0 : Math.sin(t * 0.22) * 0.32
+    g.rotation.y = MathUtils.damp(g.rotation.y, -0.38 + sway + px * 0.18, 3, dt)
+    g.rotation.x = MathUtils.damp(g.rotation.x, 0.5 - py * 0.08, 3, dt)
+    if (!reduced) invalidate()
   })
   return (
-    <group ref={ref}>
-      <mesh rotation={[1.25, 0, 0]} material={material}>
-        <torusGeometry args={[1.25, 0.035, 32, 160]} />
-      </mesh>
+    <group ref={ref} position={[0, -0.62, 0]} scale={mobile ? 0.95 : 1.22}>
+      <mesh geometry={geometry} material={material} />
     </group>
   )
 }
@@ -222,22 +240,23 @@ export function InviteScene(props: SceneProps) {
   const { reduced, mobile, onReady } = props
   const m = useMaterials()
   const speed = reduced ? 0 : 1
-  const geometry = useReadyTooth(mobile, onReady)
+  const geometry = useArchGeometry()
+  useEffect(() => {
+    if (geometry) onReady?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [geometry])
 
   return (
-    <CanvasShell {...props} camera={[0, 0.2, 6]}>
-      <Float speed={speed * 0.8} rotationIntensity={0.25} floatIntensity={0.4}>
-        <group rotation={[0.25, -0.6, -0.35]}>
-          {geometry && <Tooth geometry={geometry} material={m.ceramic} scale={1.28} />}
-        </group>
-        <Halo material={m.satin} reduced={reduced} />
+    <CanvasShell {...props} camera={[0, 0.4, 6.4]}>
+      <Float speed={speed * 0.7} rotationIntensity={0.05} floatIntensity={0.25} floatingRange={[-0.04, 0.04]}>
+        {geometry && <ArchRig geometry={geometry} material={m.arch} reduced={reduced} mobile={mobile} />}
       </Float>
       <Float speed={speed * 0.6} rotationIntensity={0.3} floatIntensity={0.9}>
-        <mesh position={[1.5, 0.9, -0.4]} material={m.pearl}>
-          <sphereGeometry args={[0.12, 48, 48]} />
+        <mesh position={[1.55, 1.0, -0.4]} material={m.pearl}>
+          <sphereGeometry args={[0.1, 48, 48]} />
         </mesh>
       </Float>
-      <ContactShadows position={[0, -1.65, 0]} opacity={0.25} scale={5} blur={2.8} far={2.6} resolution={256} color="#6f655c" frames={reduced ? 1 : Infinity} />
+      <ContactShadows position={[0, -1.1, 0]} opacity={0.28} scale={6} blur={2.8} far={2.4} resolution={256} color="#6f655c" frames={reduced ? 1 : Infinity} />
     </CanvasShell>
   )
 }

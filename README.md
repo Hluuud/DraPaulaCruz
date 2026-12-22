@@ -27,6 +27,18 @@ As fotos em `public/img` são provisórias, recortadas de `Img/` por `scripts/pr
 (`npm run images`, requer Python + Pillow). Para trocar: coloque as fotos novas em `Img/`,
 ajuste nomes e recortes no script e rode de novo.
 
+## Modelo 3D da arcada
+
+`public/models/arcada.bin` (≈500 KB) vem do scan `Img/Inferior - cuspides.obj` (23 MB), reduzido por
+`scripts/process-arch.py`. Para trocar o modelo, rode (precisa de `numpy trimesh scipy networkx shapely
+fast-simplification`):
+
+```bash
+python scripts/process-arch.py "Img/NOVO.obj" public/models/arcada.bin
+```
+
+O dente do topo é gerado por código (`src/three/toothSDF.ts`): proporções e raízes se ajustam ali.
+
 ## SEO
 
 Ao definir o domínio, adicionar `canonical` e `og:url` em `index.html`.

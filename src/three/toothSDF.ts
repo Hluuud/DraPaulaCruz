@@ -53,13 +53,13 @@ function sdRoot(x: number, y: number, z: number, p0: V3, p1: V3, p2: V3, r0: num
  * Interpolado com Catmull-Rom: a largura varia sem degraus, então a superfície não ondula.
  */
 const PROFILE: V3[] = [
-  [-0.36, 0.29, 0.245],
-  [-0.14, 0.325, 0.275],
-  [0.08, 0.365, 0.315], // colo
-  [0.3, 0.45, 0.392],
-  [0.46, 0.495, 0.435], // maior contorno da coroa
-  [0.62, 0.478, 0.42],
-  [0.82, 0.425, 0.375],
+  [-0.3, 0.34, 0.28],
+  [-0.1, 0.4, 0.325],
+  [0.05, 0.47, 0.375], // colo
+  [0.25, 0.56, 0.45],
+  [0.5, 0.61, 0.485], // maior contorno da coroa: larga e roliça
+  [0.75, 0.585, 0.46],
+  [0.98, 0.5, 0.4],
 ]
 
 function profileAt(y: number): [number, number] {
@@ -84,23 +84,19 @@ function profileAt(y: number): [number, number] {
   return [at(1), at(2)]
 }
 
-const CUSPS: [number, number][] = [
-  [0.2, 0.17],
-  [-0.205, 0.165],
-  [0.195, -0.175],
-  [-0.2, -0.17],
+/** Cúspides: [x, z, altura extra, abertura]. Duas altas à esquerda e uma ombreira à direita, como na referência. */
+const CUSPS: [number, number, number, number][] = [
+  [-0.3, 0.14, 0.095, 0.07],
+  [0.3, 0.15, 0.05, 0.065],
+  [-0.28, -0.2, 0.075, 0.065],
+  [0.3, -0.2, 0.045, 0.06],
 ]
 
-/** Altura da face de mastigação: quatro cúspides macias, fossa central e sulcos rasos. */
+/** Altura da face de mastigação: relevo largo e macio, com uma sela rasa no meio. */
 function occlusalHeight(x: number, z: number) {
-  let h = 0.7
-  for (const [cx, cz] of CUSPS) {
-    const r2 = (x - cx) * (x - cx) + (z - cz) * (z - cz)
-    h += 0.085 * Math.exp(-r2 / 0.03)
-  }
-  h -= 0.035 * Math.exp(-(x * x + z * z) / 0.012)
-  h -= 0.018 * Math.exp(-(x * x) / 0.0035) * Math.exp(-(z * z) / 0.12)
-  h -= 0.018 * Math.exp(-(z * z) / 0.0035) * Math.exp(-(x * x) / 0.14)
+  let h = 0.86 - 0.04 * x
+  for (const [cx, cz, a, w] of CUSPS) h += a * Math.exp(-((x - cx) * (x - cx) + (z - cz) * (z - cz)) / w)
+  h -= 0.045 * Math.exp(-(x * x * 6 + z * z * 3.5) / 0.05)
   return h
 }
 
@@ -113,24 +109,23 @@ export function toothSDF(x: number, y: number, z: number) {
   let d = (q - 1) * Math.min(rx, rz)
 
   // Topo esculpido e base, com bordas bem arredondadas.
-  d = smax(d, y - occlusalHeight(x, z), 0.2)
+  d = smax(d, y - occlusalHeight(x, z), 0.3)
   d = smax(d, -0.26 - y, 0.26)
 
-  // Duas raízes longas, ovais no corte, levemente curvas e afiladas na ponta.
-  // Acima de y = 0,45 as raízes estão longe demais para influenciar a forma: pula o cálculo.
+  // Duas raízes grossas que afinam até uma ponta arredondada; a direita é mais longa e se fecha para o centro.
+  // Abaixo de y = 0,45 elas já não interferem na coroa, então o cálculo é pulado.
   if (y < 0.45) {
-    const zr = z * 1.25
-    for (const sx of [1, -1]) {
-      const r = sdRoot(x, y, zr, [0.165 * sx, -0.12, 0], [0.27 * sx, -0.62, 0.02], [0.165 * sx, -1.06, 0.07], 0.19, 0.03)
-      d = smin(d, r, 0.26)
-    }
+    const zr = z * 1.1
+    const left = sdRoot(x, y, zr, [-0.24, -0.02, 0], [-0.43, -0.42, 0.01], [-0.5, -0.82, 0.03], 0.27, 0.04)
+    const right = sdRoot(x, y, zr, [0.21, -0.02, 0], [0.3, -0.5, 0.01], [0.04, -0.94, 0.04], 0.27, 0.04)
+    d = smin(d, smin(left, right, 0.1), 0.24)
   }
   return d
 }
 
 /* Ajuste para caber na grade [-1, 1] com margem. */
-export const GRID_SCALE = 1.1
-export const GRID_OFFSET_Y = -0.15
+export const GRID_SCALE = 1.2
+export const GRID_OFFSET_Y = 0.02
 
 export const gridSDF = (x: number, y: number, z: number) =>
   toothSDF(x * GRID_SCALE, y * GRID_SCALE + GRID_OFFSET_Y, z * GRID_SCALE) / GRID_SCALE
