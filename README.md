@@ -37,7 +37,8 @@ fast-simplification`):
 python scripts/process-arch.py "Img/NOVO.obj" public/models/arcada.bin
 ```
 
-O dente do topo é gerado por código (`src/three/toothSDF.ts`): proporções e raízes se ajustam ali.
+O dente do topo é descrito em código (`src/three/toothSDF.ts`) e **pré-gerado** em `public/models/dente.bin`,
+para abrir rápido no navegador. Depois de ajustar proporções ou raízes, rode `npm run tooth` para regerar o arquivo.
 
 ## SEO
 

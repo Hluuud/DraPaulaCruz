@@ -25,9 +25,6 @@ function useMaterials() {
         metalness: 0,
         clearcoat: 1,
         clearcoatRoughness: 0.07,
-        sheen: 0.25,
-        sheenRoughness: 0.4,
-        sheenColor: new Color('#f3e8da'),
         specularIntensity: 1,
         ior: 1.5,
         envMapIntensity: 1.2,
@@ -54,8 +51,6 @@ function useMaterials() {
         roughness: 0.15,
         clearcoat: 1,
         clearcoatRoughness: 0.05,
-        iridescence: 0.35,
-        iridescenceIOR: 1.3,
       }),
       taupe: new MeshPhysicalMaterial({
         color: new Color('#b5a797'),
@@ -76,7 +71,7 @@ function Studio() {
       <directionalLight position={[3, 5, 4]} intensity={1.3} color="#fffaf2" />
       <directionalLight position={[0, -1, 5]} intensity={0.45} color="#fff6ea" />
       <directionalLight position={[-4, 1.5, -2]} intensity={0.45} color="#efe3d3" />
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={128} frames={1}>
         <Lightformer form="rect" intensity={2.2} position={[0, 4, 2]} rotation-x={Math.PI / 2} scale={[8, 4, 1]} color="#ffffff" />
         <Lightformer form="rect" intensity={1.4} position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[4, 6, 1]} color="#f3e7d8" />
         <Lightformer form="rect" intensity={1.8} position={[5, 0.5, 0]} rotation-y={-Math.PI / 2} scale={[3, 6, 1]} color="#ffffff" />
@@ -153,9 +148,9 @@ function Tooth({ geometry, material, scale = 1 }: { geometry: BufferGeometry; ma
   return <mesh geometry={geometry} material={material} scale={scale} />
 }
 
-/** Geometria do dente (gerada num Web Worker) + aviso de pronto para o palco trocar a ilustração pelo 3D. */
-function useReadyTooth(mobile: boolean, onReady?: () => void) {
-  const geometry = useToothGeometry(mobile ? 92 : 132)
+/** Geometria do dente (arquivo pré-gerado) + aviso de pronto para o palco trocar a ilustração pelo 3D. */
+function useReadyTooth(onReady?: () => void) {
+  const geometry = useToothGeometry()
   useEffect(() => {
     if (geometry) onReady?.()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -169,7 +164,7 @@ export function HeroScene(props: SceneProps) {
   const { reduced, mobile, onReady } = props
   const m = useMaterials()
   const speed = reduced ? 0 : 1
-  const geometry = useReadyTooth(mobile, onReady)
+  const geometry = useReadyTooth(onReady)
 
   return (
     <CanvasShell {...props} camera={[0, 0.05, mobile ? 6.2 : 6]}>

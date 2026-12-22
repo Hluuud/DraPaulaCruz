@@ -25,17 +25,10 @@ export function ToothStage({ variant, className = '' }: Props) {
   const [mount, setMount] = useState(false)
   const [ready, setReady] = useState(false)
 
-  // Só começa a carregar o 3D quando o palco está perto da tela e o navegador está livre.
+  // O topo da página monta o 3D na hora; o convite só quando está perto da tela.
   useEffect(() => {
-    if (!can3D || mount || !inView) return
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setMount(true), { timeout: 1200 })
-      return () => (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id)
-    }
-    const t = setTimeout(() => setMount(true), 300)
-    return () => clearTimeout(t)
-  }, [can3D, inView, mount])
+    if (can3D && !mount && (variant === 'hero' || inView)) setMount(true)
+  }, [can3D, inView, mount, variant])
 
   const Scene = variant === 'hero' ? HeroScene : InviteScene
 
@@ -46,7 +39,7 @@ export function ToothStage({ variant, className = '' }: Props) {
         <div className="tooth-stage__canvas">
           <SceneBoundary>
             <Suspense fallback={null}>
-              <Scene active={inView} reduced={reduced} mobile={mobile} onReady={() => setTimeout(() => setReady(true), 120)} />
+              <Scene active={inView} reduced={reduced} mobile={mobile} onReady={() => setTimeout(() => { performance.mark(`3d-ready-${variant}`); setReady(true) }, 60)} />
             </Suspense>
           </SceneBoundary>
         </div>
