@@ -1,18 +1,19 @@
 """Recorta e otimiza fotos e logos da clínica para o site.
-Os originais ficam em Img/ (fora do Git). Uso: python scripts/process-images.py
+Os originais ficam em assets/ (fora do Git). Uso: python scripts/process-images.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "Img"
-LOGOS = SRC / "PNG transparente"
+SRC = ROOT / "assets"
+LOGOS = SRC / "logos"
+PHOTOS = SRC / "fotos"
 OUT = ROOT / "public" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def photo(file: str, box, name: str, widths):
-    img = ImageOps.exif_transpose(Image.open(SRC / file)).convert("RGB").crop(box)
+    img = ImageOps.exif_transpose(Image.open(PHOTOS / file)).convert("RGB").crop(box)
     for w in widths:
         h = round(img.height * w / img.width)
         img.resize((w, h), Image.LANCZOS).save(OUT / f"{name}-{w}.webp", "WEBP", quality=82, method=6)

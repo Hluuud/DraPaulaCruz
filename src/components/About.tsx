@@ -19,7 +19,7 @@ export function About() {
                 sizes="(max-width: 760px) 86vw, 40vw"
                 width={900}
                 height={1231}
-                alt="Dra. Paula Cruz, de jaleco branco, ao lado do Dr. Leonardo Félix, de jaleco preto"
+                alt="Dra. Paula Cruz, de jaleco branco, ao lado do Dr. Leonardo Felix, de jaleco preto"
                 loading="lazy"
                 decoding="async"
               />

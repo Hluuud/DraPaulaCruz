@@ -1,5 +1,5 @@
 /**
- * Desenha as arcadas do scan (Img/scene.gltf), uma por canvas, para virarem imagens. Ver render.mjs.
+ * Desenha as arcadas do scan (assets/scan/scene.gltf), uma por canvas, para virarem imagens. Ver render.mjs.
  *
  * Scan: "Oclusão normal", de Ricardo Armini Caldas, CC BY-NC-SA 4.0
  * https://sketchfab.com/3d-models/oclusao-normal-516ccbc7ea1840f7bc89dd63ec263654
@@ -36,7 +36,7 @@ const material = new MeshPhysicalMaterial({
 })
 
 function Arch({ part }: { part: keyof typeof PARTS }) {
-  const { scene } = useLoader(GLTFLoader, '/Img/scene.gltf')
+  const { scene } = useLoader(GLTFLoader, '/assets/scan/scene.gltf')
   const { model, scale, offset } = useMemo(() => {
     const model = scene.clone(true)
     model.updateMatrixWorld(true)

@@ -1,4 +1,4 @@
-# Dra. Paula Cruz & Dr. Leonardo Félix
+# Dra. Paula Cruz & Dr. Leonardo Felix
 
 Site institucional em React + Vite, com elemento 3D (Three.js / React Three Fiber).
 
@@ -22,21 +22,13 @@ Tudo fica em `src/content/site.ts`:
 - **Tratamentos**: nome e descrição de cada card. A imagem do dente (`public/img/dente.webp`) é uma
   renderização do dente 3D do topo.
 
-## Fotos e marca
+## Imagens
 
-`public/img` é gerado por `scripts/process-images.py` (`npm run images`, requer Python + Pillow) a partir de `Img/`,
-que **não vai para o GitHub**: fotos `Referencia 1-3.jpeg`, logos em `PNG transparente/` e o manual de identidade.
-Cores e fontes (Marcellus e Montserrat) seguem o manual.
+As imagens de `public/img` são geradas com `npm run images` (requer Python + Pillow).
+Cores e fontes: Marcellus e Montserrat.
 
-## Arcada do convite
-
-São duas imagens (`public/img/arcada-superior.webp` e `arcada-inferior.webp`) animadas por CSS, renderizadas do scan
-`Img/scene.gltf` + `scene.bin`:
-
-```bash
-npm run dev                          # em outro terminal
-node scripts/render-arch/render.mjs
-```
+A arcada do convite são duas imagens animadas por CSS, geradas com `node scripts/render-arch/render.mjs`
+(com `npm run dev` rodando em outro terminal).
 
 ## Dente 3D do topo
 

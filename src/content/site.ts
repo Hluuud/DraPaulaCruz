@@ -25,7 +25,7 @@ export type Doctor = {
 }
 
 export const site = {
-  title: 'Dra. Paula Cruz & Dr. Leonardo Félix',
+  title: 'Dra. Paula Cruz & Dr. Leonardo Felix',
   role: 'Cirurgiões-Dentistas',
   city: 'Pirassununga, SP',
 
@@ -40,7 +40,7 @@ export const site = {
       instagram: 'paulapieri_cruz',
     },
     {
-      title: 'Dr. Leonardo Félix',
+      title: 'Dr. Leonardo Felix',
       firstName: 'Leonardo',
       cro: 'CRO/SP 143.185',
       focus: 'Cirurgia oral menor. Pós-graduando em Implantodontia. Mais de 6 anos de atuação.',
