@@ -38,10 +38,6 @@ npm run dev                          # em outro terminal
 node scripts/render-arch/render.mjs
 ```
 
-**Origem do scan:** ["Oclusão normal"](https://sketchfab.com/3d-models/oclusao-normal-516ccbc7ea1840f7bc89dd63ec263654),
-de Ricardo Armini Caldas, publicado como CC BY-NC-SA 4.0. O autor autorizou o uso no site da clínica, sem crédito
-na página (informado em 23/12/2026). Vale guardar essa autorização por escrito.
-
 ## Dente 3D do topo
 
 É descrito em código (`src/three/toothSDF.ts`) e **pré-gerado** em `public/models/dente.bin`.
