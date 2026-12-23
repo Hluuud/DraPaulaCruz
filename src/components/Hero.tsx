@@ -19,7 +19,7 @@ export function Hero() {
         <div className="hero__stage">
           <div className="hero__arch" aria-hidden="true" />
           <div className="hero__arch-line" aria-hidden="true" />
-          <ToothStage variant="hero" />
+          <ToothStage />
         </div>
 
         <div className="hero__copy">

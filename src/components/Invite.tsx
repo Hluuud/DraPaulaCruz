@@ -1,5 +1,4 @@
 import { useInView } from '../hooks/useInView'
-import { ToothStage } from '../three/ToothStage'
 import { Reveal, RevealTitle } from './Reveal'
 import './Invite.css'
 
@@ -22,7 +21,12 @@ export function Invite() {
             </Reveal>
           </div>
           <div className="invite__stage">
-            <ToothStage variant="invite" />
+            <div className="smile">
+              <div className="smile__bite" role="img" aria-label="Arcada dentária completa, abrindo e fechando a mordida">
+                <img className="smile__upper" src="/img/arcada-superior.webp" width={975} height={531} alt="" loading="lazy" decoding="async" />
+                <img className="smile__lower" src="/img/arcada-inferior.webp" width={975} height={531} alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -55,8 +55,42 @@
   grid-column: 7 / -1;
   position: relative;
   height: min(70vh, 620px);
+  display: grid;
+  place-items: center;
 }
 
+/* Arcada em duas imagens: a mordida abre e fecha (só transform, sem 3D ao vivo). */
+.smile {
+  width: min(100%, 560px);
+}
+.smile__bite {
+  display: grid;
+  padding-block: 12%;
+}
+.smile__bite img {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+/* Suaviza o corte reto da gengiva e das laterais. */
+.smile__upper {
+  z-index: 1;
+  mask-image: linear-gradient(transparent, #000 22%), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+  animation: bite-upper 5s var(--ease-in-out) infinite;
+}
+.smile__lower {
+  mask-image: linear-gradient(#000 78%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+  animation: bite-lower 5s var(--ease-in-out) infinite;
+}
+@keyframes bite-upper {
+  0%, 25%, 100% { transform: none; }
+  55%, 70% { transform: translateY(-18%); }
+}
+@keyframes bite-lower {
+  0%, 25%, 100% { transform: none; }
+  55%, 70% { transform: translateY(18%); }
+}
 @media (max-width: 860px) {
   .invite__inner {
     display: flex;
@@ -66,8 +100,7 @@
     padding-block: 2rem 4.5rem;
   }
   .invite__stage {
-    height: 46vw;
-    min-height: 280px;
+    height: auto;
   }
   .invite__btn {
     width: 100%;

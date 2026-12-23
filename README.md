@@ -28,18 +28,24 @@ Tudo fica em `src/content/site.ts`:
 que **não vai para o GitHub**: fotos `Referencia 1-3.jpeg`, logos em `PNG transparente/` e o manual de identidade.
 Cores e fontes (Marcellus e Montserrat) seguem o manual.
 
-## Modelo 3D da arcada
+## Arcada do convite
 
-`public/models/arcada.bin` (≈500 KB) vem do scan `Img/Inferior - cuspides.obj` (23 MB), reduzido por
-`scripts/process-arch.py`. Para trocar o modelo, rode (precisa de `numpy trimesh scipy networkx shapely
-fast-simplification`):
+São duas imagens (`public/img/arcada-superior.webp` e `arcada-inferior.webp`) animadas por CSS, renderizadas do scan
+`Img/scene.gltf` + `scene.bin`:
 
 ```bash
-python scripts/process-arch.py "Img/NOVO.obj" public/models/arcada.bin
+npm run dev                          # em outro terminal
+node scripts/render-arch/render.mjs
 ```
 
-O dente do topo é descrito em código (`src/three/toothSDF.ts`) e **pré-gerado** em `public/models/dente.bin`,
-para abrir rápido no navegador. Depois de ajustar proporções ou raízes, rode `npm run tooth` para regerar o arquivo.
+**Origem do scan:** ["Oclusão normal"](https://sketchfab.com/3d-models/oclusao-normal-516ccbc7ea1840f7bc89dd63ec263654),
+de Ricardo Armini Caldas, publicado como CC BY-NC-SA 4.0. O autor autorizou o uso no site da clínica, sem crédito
+na página (informado em 23/12/2026). Vale guardar essa autorização por escrito.
+
+## Dente 3D do topo
+
+É descrito em código (`src/three/toothSDF.ts`) e **pré-gerado** em `public/models/dente.bin`.
+Depois de ajustar proporções ou raízes, rode `npm run tooth`.
 
 ## SEO
 

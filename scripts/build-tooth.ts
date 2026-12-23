@@ -11,7 +11,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { buildTooth } from '../src/three/buildTooth'
 
-const RESOLUTION = 132
+const RESOLUTION = 96
 const { positions, normals, indices } = buildTooth(RESOLUTION)
 const nVerts = positions.length / 3
 if (nVerts >= 65535) throw new Error(`vértices demais para Uint16: ${nVerts}`)
