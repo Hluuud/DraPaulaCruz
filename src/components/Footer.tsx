@@ -12,9 +12,6 @@ const nav = [
 
 export function Footer() {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.25, rootMargin: '0px' })
-  const wa = whatsappHref()
-  const waExternal = wa.startsWith('http')
-  const ig = instagramHref()
   const { contact } = site
   const year = new Date().getFullYear()
 
@@ -48,19 +45,28 @@ export function Footer() {
             <div className="footer__col">
               <h2 className="footer__col-title">Contato</h2>
               <ul role="list">
-                <li>
-                  <a href={wa} {...(waExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="footer__with-icon">
-                    <WhatsAppIcon />
-                    {contact.whatsappLabel || 'WhatsApp'}
-                  </a>
-                </li>
-                {ig && (
-                  <li>
-                    <a href={ig} target="_blank" rel="noopener noreferrer" className="footer__with-icon">
-                      <InstagramIcon />@{contact.instagram}
+                {site.doctors.map((d) => (
+                  <li key={d.title}>
+                    {d.whatsapp ? (
+                      <a href={whatsappHref(d)} target="_blank" rel="noopener noreferrer" className="footer__with-icon">
+                        <WhatsAppIcon />
+                        {d.firstName}: {d.whatsappLabel}
+                      </a>
+                    ) : (
+                      <span className="footer__with-icon footer__text">
+                        <WhatsAppIcon />
+                        {d.firstName}: a informar
+                      </span>
+                    )}
+                  </li>
+                ))}
+                {site.doctors.map((d) => (
+                  <li key={d.instagram}>
+                    <a href={instagramHref(d)} target="_blank" rel="noopener noreferrer" className="footer__with-icon">
+                      <InstagramIcon />@{d.instagram}
                     </a>
                   </li>
-                )}
+                ))}
                 {contact.address.map((line) => (
                   <li key={line} className="footer__text">
                     {line}
@@ -72,19 +78,20 @@ export function Footer() {
         </div>
 
         <div className="footer__brand">
-          <p className="footer__mark" aria-label="Paula Cruz Odontologia">
-            <span className="footer__mark-name" aria-hidden="true">
-              PAULA CRUZ
-            </span>
-            <span className="footer__mark-sub" aria-hidden="true">
-              Odontologia
-            </span>
-          </p>
+          <img
+            className="footer__mark"
+            src="/img/logo-claro.webp"
+            width={1400}
+            height={764}
+            alt={`${site.title}, ${site.role}, Clínica Geral e Implantodontia`}
+            loading="lazy"
+            decoding="async"
+          />
 
           <div className="footer__bottom">
             <span>
-              © {year} {site.title} | {site.role}
-              {site.cro && ` | ${site.cro}`}
+              © {year}{' '}
+              {site.doctors.map((d) => (d.cro ? `${d.title} (${d.cro})` : d.title)).join(' & ')}
             </span>
             <a href="#inicio">Voltar ao topo</a>
           </div>

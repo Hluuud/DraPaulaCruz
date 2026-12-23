@@ -6,3 +6,6 @@ dist
 
 .vercel
 .vercel
+
+# Referências locais (fotos originais e scan 3D): não vão para o GitHub
+/Img/

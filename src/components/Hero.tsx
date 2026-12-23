@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { site, whatsappHref } from '../content/site'
+import { site } from '../content/site'
 import { ToothStage } from '../three/ToothStage'
 import { ArrowDown } from './Icons'
 import './Hero.css'
@@ -12,7 +12,6 @@ export function Hero() {
     const id = requestAnimationFrame(() => setLoaded(true))
     return () => cancelAnimationFrame(id)
   }, [])
-  const external = whatsappHref().startsWith('http')
 
   return (
     <section id="inicio" className={`hero ${loaded ? 'is-loaded' : ''}`} aria-labelledby="hero-title">
@@ -37,17 +36,17 @@ export function Hero() {
           </p>
 
           <div className="hero__actions">
-            <a className="btn" href={whatsappHref()} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <a className="btn" href="#contato">
               Agende sua consulta
             </a>
             <a className="text-link" href="#sobre">
-              Conheça meu trabalho
+              Conheça a clínica
             </a>
           </div>
 
           <p className="hero__id">
             <span className="hero__id-name">{site.title}</span>
-            <span className="hero__id-role">{site.role}</span>
+            <span className="hero__id-role">{site.role} em {site.city}</span>
           </p>
         </div>
 

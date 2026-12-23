@@ -1,4 +1,4 @@
-# Dra. Paula Cruz | Odontologia
+# Dra. Paula Cruz & Dr. Leonardo Félix
 
 Site institucional em React + Vite, com elemento 3D (Three.js / React Three Fiber).
 
@@ -15,17 +15,18 @@ npm run preview  # testa o build
 
 Tudo fica em `src/content/site.ts`:
 
-- **Contato**: WhatsApp (só números, com 55 + DDD), Instagram, endereço, horários.
-  Enquanto vazios, aparecem como "a informar" e os botões levam à seção de contato.
-- **CRO**: obrigatório em divulgação odontológica. Preenchido, aparece no Sobre e no rodapé.
-- **Tratamentos**: lista inicial sugerida. Mantenha só o que a Dra. oferece; `shape` escolhe a ilustração
-  (`pearl`, `drop`, `pebble`, `shell`, `arch`, `leaf`).
+- **Profissionais** (`doctors`): nome, CRO, WhatsApp (só números, com 55 + DDD) e Instagram de cada um.
+  WhatsApp vazio aparece como "a informar".
+- **Consultório** (`contact`): endereço, mapa e horários.
+- **CRO**: obrigatório em divulgação odontológica.
+- **Tratamentos**: nome e descrição de cada card. A imagem do dente (`public/img/dente.webp`) é uma
+  renderização do dente 3D do topo.
 
-## Fotos
+## Fotos e marca
 
-As fotos em `public/img` são provisórias, recortadas de `Img/` por `scripts/process-images.py`
-(`npm run images`, requer Python + Pillow). Para trocar: coloque as fotos novas em `Img/`,
-ajuste nomes e recortes no script e rode de novo.
+`public/img` é gerado por `scripts/process-images.py` (`npm run images`, requer Python + Pillow) a partir de `Img/`,
+que **não vai para o GitHub**: fotos `Referencia 1-3.jpeg`, logos em `PNG transparente/` e o manual de identidade.
+Cores e fontes (Marcellus e Montserrat) seguem o manual.
 
 ## Modelo 3D da arcada
 

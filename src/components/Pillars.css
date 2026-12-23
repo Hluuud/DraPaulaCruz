@@ -107,3 +107,16 @@
 .pillars__head .h2 {
   font-size: clamp(2.2rem, 1.3rem + 2.5vw, 3.6rem);
 }
+
+.pillars__photo {
+  margin-top: 3rem;
+  width: min(100%, 320px);
+}
+.pillars__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 999px 999px 6px 6px;
+  border: 1px solid var(--nude);
+}

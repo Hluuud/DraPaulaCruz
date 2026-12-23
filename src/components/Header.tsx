@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { whatsappHref, site } from '../content/site'
+import { site } from '../content/site'
 import './Header.css'
 
 const nav = [
@@ -9,11 +9,15 @@ const nav = [
   { href: '#contato', label: 'Contato' },
 ]
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo() {
   return (
-    <span className={`logo ${light ? 'logo--light' : ''}`}>
-      <span className="logo__name">{site.name.toUpperCase()}</span>
-      <span className="logo__sub">Odontologia</span>
+    <span className="logo">
+      <img className="logo__mark" src="/img/monograma.webp" width={160} height={232} alt="" />
+      <span className="logo__names">
+        {site.doctors.map((d) => (
+          <span key={d.title}>{d.title}</span>
+        ))}
+      </span>
     </span>
   )
 }
@@ -37,12 +41,10 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const external = whatsappHref().startsWith('http')
-
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="header__inner container">
-        <a href="#inicio" className="header__logo" aria-label="Paula Cruz Odontologia, voltar ao início" onClick={() => setOpen(false)}>
+        <a href="#inicio" className="header__logo" aria-label={`${site.title}, voltar ao início`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -58,11 +60,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <a
-          className="btn btn--outline btn--small header__cta"
-          href={whatsappHref()}
-          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
+        <a className="btn btn--outline btn--small header__cta" href="#contato">
           Agendar consulta
         </a>
 
@@ -89,7 +87,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <a className="btn" href={whatsappHref()} onClick={() => setOpen(false)} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <a className="btn" href="#contato" onClick={() => setOpen(false)}>
           Agendar consulta
         </a>
       </div>

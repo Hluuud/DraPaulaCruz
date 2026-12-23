@@ -32,7 +32,7 @@
   bottom: 0;
   width: min(46vw, 640px);
   height: 78%;
-  border: 1px solid rgba(216, 201, 184, 0.16);
+  border: 1px solid rgba(203, 170, 102, 0.16);
   border-bottom: 0;
   border-radius: 999px 999px 0 0;
   transform: translateX(-50%) scaleY(0.001);
@@ -43,7 +43,7 @@
   content: '';
   position: absolute;
   inset: 5% 11% 0;
-  border: 1px solid rgba(216, 201, 184, 0.09);
+  border: 1px solid rgba(203, 170, 102, 0.09);
   border-bottom: 0;
   border-radius: 999px 999px 0 0;
 }
@@ -98,7 +98,7 @@
   font-size: var(--fs-small);
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--taupe);
+  color: var(--gold-light);
 }
 .footer__col ul {
   list-style: none;
@@ -125,46 +125,24 @@
 .footer__with-icon svg {
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--taupe);
+  color: var(--gold-light);
   transition: color 0.4s var(--ease);
 }
 .footer__with-icon:hover svg {
   color: var(--white);
 }
 
-/* Assinatura ocupando toda a largura útil */
-.footer__brand {
-  container-type: inline-size;
-}
+/* Assinatura oficial (versão clara do manual da marca). */
 .footer__mark {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 0.82;
-  user-select: none;
-}
-.footer__mark-name {
-  font-family: var(--serif);
-  font-size: 15.4cqw;
-  letter-spacing: 0.02em;
-  color: var(--beige);
-  white-space: nowrap;
-  transform: translateY(32%);
+  width: min(100%, 680px);
+  margin-inline: auto;
   opacity: 0;
+  transform: translateY(24px);
   transition: transform 1.8s var(--ease) 0.2s, opacity 1.4s var(--ease) 0.2s;
 }
-.footer.is-visible .footer__mark-name {
+.footer.is-visible .footer__mark {
   transform: none;
   opacity: 1;
-}
-.footer__mark-sub {
-  margin-top: clamp(1rem, 0.5rem + 1.5cqw, 2rem);
-  padding-left: 0.7em;
-  font-size: clamp(0.7rem, 0.55rem + 0.5cqw, 1.05rem);
-  letter-spacing: 0.7em;
-  text-transform: uppercase;
-  color: var(--taupe);
 }
 
 .footer__bottom {
@@ -176,7 +154,7 @@
   justify-content: space-between;
   gap: 0.75rem 1rem;
   font-size: var(--fs-small);
-  color: var(--taupe);
+  color: var(--gold-light);
 }
 
 @media (max-width: 860px) {
@@ -199,7 +177,7 @@
   .footer__arch {
     transform: translateX(-50%);
   }
-  .footer__mark-name {
+  .footer__mark {
     transform: none;
     opacity: 1;
   }

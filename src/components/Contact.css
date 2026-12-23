@@ -10,18 +10,66 @@
 }
 
 .contact__head {
-  grid-column: 1 / span 5;
+  grid-column: 1 / span 4;
 }
 .contact__lead {
   margin-top: 1.8rem;
   max-width: 24em;
 }
+.contact__body {
+  grid-column: 6 / -1;
+}
+.contact__doctors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--gutter);
+  margin-bottom: 3rem;
+}
+.contact__doctor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--gold);
+}
+.contact__name {
+  font-size: 1.6rem;
+}
+.contact__cro,
+.contact__phone {
+  font-size: var(--fs-small);
+  color: var(--taupe);
+}
+.contact__btn,
+.contact__pending {
+  width: 100%;
+  margin-top: 1.4rem;
+}
 .contact__btn {
-  margin-top: 2.4rem;
+  padding-inline: 1rem;
+}
+.contact__phone {
+  align-self: center;
+  margin-block: 0.5rem 1rem;
+}
+.contact__pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.4rem;
+  margin-bottom: 2.9rem;
+  border: 1px dashed var(--nude);
+  border-radius: 999px;
+  color: var(--taupe);
+  font-size: 0.95rem;
+}
+.contact__pending svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .contact__list {
-  grid-column: 7 / -1;
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -90,24 +138,18 @@
   color: var(--text-soft);
 }
 
-.contact .placeholder {
-  font-size: 1.15rem;
-}
-
 @media (max-width: 960px) {
   .contact__inner {
     display: block;
   }
-  .contact__list {
-    margin-top: 4rem;
+  .contact__body {
+    margin-top: 3rem;
   }
 }
 
 @media (max-width: 560px) {
-  .contact__list {
+  .contact__list,
+  .contact__doctors {
     grid-template-columns: 1fr;
-  }
-  .contact__btn {
-    width: 100%;
   }
 }

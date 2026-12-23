@@ -14,6 +14,18 @@ export function Pillars() {
       <div className="pillars__inner container">
         <div className="pillars__head">
           <RevealTitle id="pilares-title" className="h2" lines={['Uma experiência', 'de cuidado pensada', 'para você.']} />
+          <Reveal delay={0.15} className="pillars__photo">
+            <img
+              src="/img/clinica-inteiro-700.webp"
+              srcSet="/img/clinica-inteiro-480.webp 480w, /img/clinica-inteiro-700.webp 700w"
+              sizes="(max-width: 600px) 80vw, 320px"
+              width={700}
+              height={1227}
+              alt="Dra. Paula e Dr. Leonardo em pé, lado a lado"
+              loading="lazy"
+              decoding="async"
+            />
+          </Reveal>
         </div>
 
         <ol className="pillars__list" role="list">

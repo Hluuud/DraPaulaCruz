@@ -1,24 +1,27 @@
-@import '@fontsource/gilda-display/400.css';
-@import '@fontsource-variable/manrope';
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource-variable/montserrat';
 
 :root {
-  /* Paleta */
-  --off-white: #f8f7f3;
-  --beige: #ede8df;
-  --nude: #d8c9b8;
-  --taupe: #8b8177;
-  --graphite: #292929;
+  /* Paleta do manual de identidade */
+  --gold: #9c7a38;
+  --gold-deep: #8a6a2f;
+  --gold-light: #cbaa66;
+  --off-white: #fbfaf7;
+  --beige: #f0ece2;
+  --nude: #d8cdb5;
+  --taupe: #6a6258;
+  --graphite: #2b2b2c;
   --white: #ffffff;
 
   --text: var(--graphite);
-  --text-soft: #5e5751;
-  --line: rgba(41, 41, 41, 0.12);
+  --text-soft: #6a6258;
+  --line: rgba(43, 43, 44, 0.12);
 
   /* Tipografia */
-  --serif: 'Gilda Display', 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Marcellus', Georgia, serif;
+  --sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --fs-display: clamp(2.8rem, 1rem + 3.7vw, 5.3rem);
+  --fs-display: clamp(2.6rem, 1rem + 3.3vw, 4.8rem);
   --fs-h2: clamp(2.2rem, 1.4rem + 3vw, 4.1rem);
   --fs-h3: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
   --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem);
@@ -83,7 +86,7 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   margin: 0;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -157,7 +160,7 @@ p {
 .btn {
   --btn-bg: var(--graphite);
   --btn-fg: var(--off-white);
-  --btn-fill: var(--taupe);
+  --btn-fill: var(--gold-deep);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -292,9 +295,4 @@ p {
     opacity: 1;
     transform: none;
   }
-}
-
-.placeholder {
-  color: var(--taupe);
-  font-style: italic;
 }
